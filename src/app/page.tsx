@@ -152,7 +152,7 @@ export default function HomePage() {
                 <div className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-2">
                   {INVITATION.ordinands.map((ordinand) => (
                     <article
-                      key={ordinand.role}
+                      key={ordinand.name}
                       className="rounded-2xl border border-[#E6D7B9] bg-[#FDFBF7] p-5 text-left transition-colors duration-200 hover:border-[#C59638]"
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -166,9 +166,6 @@ export default function HomePage() {
                       <h2 className="mt-3 font-serif text-lg font-semibold text-[#1F1A17] leading-relaxed">
                         {ordinand.name}
                       </h2>
-                      <p className="text-sm font-medium text-[#9A3412] leading-relaxed">
-                        {ordinand.nickname}
-                      </p>
                       <p className="mt-1.5 text-sm text-[#5C4F42] leading-relaxed">
                         {ordinand.note}
                       </p>
