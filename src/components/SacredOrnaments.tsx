@@ -70,9 +70,9 @@ export function LotusEmblem({
   );
 }
 
-export function ThaiDivider({ className = "w-full max-w-xs mx-auto" }: { className?: string }) {
+export function ThaiDivider({ className = "w-full max-w-xs" }: { className?: string }) {
   return (
-    <div className={`flex items-center justify-center gap-3 ${className}`} aria-hidden="true">
+    <div className={`mx-auto flex items-center justify-center gap-3 ${className}`} aria-hidden="true">
       <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#C59638]/60 to-[#C59638]" />
       <svg viewBox="0 0 28 20" className="w-7 h-5 shrink-0" fill="none">
         <path
