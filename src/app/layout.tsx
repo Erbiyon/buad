@@ -24,8 +24,12 @@ const charm = Charm({
   display: "swap",
 });
 
-const pageTitle = `${INVITATION.headline} | 28 ธันวาคม 2569 ณ ${INVITATION.venue.name}`;
-const pageDescription = `${INVITATION.headline} ${INVITATION.dateText} ช่วงเช้า: ปลงผมนาค | ช่วงบ่าย: เดินทางสู่วัด ${INVITATION.venue.fullAddress}`;
+const pageTitle = `${INVITATION.headline} นาคไก่ - นาคมัด | 28 ธันวาคม 2569 ณ ${INVITATION.venue.name}`;
+const pageDescription = `${INVITATION.headline} กฤติน (ไก่) กัลปา และ มัฑณา (มัด) กัลปา ${INVITATION.dateText} ช่วงเช้า: ปลงผมนาค | ช่วงบ่าย: เดินทางสู่วัด ${INVITATION.venue.fullAddress}`;
+
+const baseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
 
 export const viewport: Viewport = {
   themeColor: "#9A3412",
@@ -34,12 +38,17 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(baseUrl),
   title: pageTitle,
   description: pageDescription,
   keywords: [
     "งานบวช",
     "อุปสมบท",
     "บวชนาคคู่",
+    "นาคไก่",
+    "นาคมัด",
+    "กฤติน กัลปา",
+    "มัฑณา กัลปา",
     "วัดศรีสมบูรณ์",
     "สักงาม",
     "คลองลาน",
@@ -51,11 +60,20 @@ export const metadata: Metadata = {
     description: pageDescription,
     locale: "th_TH",
     type: "website",
+    images: [
+      {
+        url: INVITATION.ordinationCard.src,
+        width: INVITATION.ordinationCard.width,
+        height: INVITATION.ordinationCard.height,
+        alt: INVITATION.ordinationCard.alt,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: pageTitle,
     description: pageDescription,
+    images: [INVITATION.ordinationCard.src],
   },
 };
 

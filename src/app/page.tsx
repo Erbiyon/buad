@@ -1,8 +1,10 @@
 import {
   CalendarDays,
+  CheckCircle2,
   Clock,
   Compass,
   HeartHandshake,
+  Info,
   Landmark,
   MapPin,
   Shirt,
@@ -11,6 +13,7 @@ import {
 } from "lucide-react";
 import { CopyAddressButton, HeroActionButtons } from "@/components/ActionButtons";
 import { CountdownTimer } from "@/components/CountdownTimer";
+import { ImageLightboxCard } from "@/components/ImageLightboxCard";
 import {
   CornerFiligree,
   LotusEmblem,
@@ -34,7 +37,7 @@ export default function HomePage() {
                 งานอุปสมบท (บวชนาคคู่)
               </span>
               <span className="block text-xs text-[#5C4F42]">
-                28 ธันวาคม 2569 • วัดศรีสมบูรณ์
+                นาคไก่ • นาคมัด • 28 ธ.ค. 69
               </span>
             </div>
           </a>
@@ -45,6 +48,12 @@ export default function HomePage() {
               className="inline-flex min-h-[44px] cursor-pointer items-center rounded-lg px-3.5 text-sm font-medium text-[#5C4F42] transition-colors hover:bg-[#F7F1E5] hover:text-[#1F1A17]"
             >
               กำหนดการ
+            </a>
+            <a
+              href="#shirt"
+              className="inline-flex min-h-[44px] cursor-pointer items-center rounded-lg px-3.5 text-sm font-medium text-[#5C4F42] transition-colors hover:bg-[#F7F1E5] hover:text-[#1F1A17]"
+            >
+              เสื้อเพื่อนนาค
             </a>
             <a
               href="#blessing"
@@ -73,7 +82,7 @@ export default function HomePage() {
       </header>
 
       <main className="flex-1">
-        {/* Section 1: Hero Invitation Frame */}
+        {/* Section 1: Hero Invitation Frame & Ordination Card */}
         <section className="px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12">
           <div className="mx-auto max-w-4xl">
             <div className="ceremonial-frame relative rounded-3xl px-5 py-10 text-center sm:px-10 sm:py-14">
@@ -82,7 +91,7 @@ export default function HomePage() {
               <CornerFiligree position="bottom-left" />
               <CornerFiligree position="bottom-right" />
 
-              <div className="mx-auto max-w-2xl space-y-6">
+              <div className="mx-auto max-w-3xl space-y-6">
                 <div className="flex flex-col items-center gap-3">
                   <LotusEmblem className="h-14 w-16 sm:h-16 sm:w-20" />
                   <span className="inline-flex items-center gap-2 rounded-full border border-[#E6D7B9] bg-[#F7F1E5] px-4 py-1.5 text-xs font-semibold tracking-wide text-[#6B4C12] sm:text-sm">
@@ -124,8 +133,23 @@ export default function HomePage() {
                   </div>
                 </div>
 
+                {/* Official Ordination Card Image */}
+                <div className="pt-1 text-left">
+                  <ImageLightboxCard
+                    src={INVITATION.ordinationCard.src}
+                    width={INVITATION.ordinationCard.width}
+                    height={INVITATION.ordinationCard.height}
+                    alt={INVITATION.ordinationCard.alt}
+                    caption={INVITATION.ordinationCard.caption}
+                    downloadHref={INVITATION.ordinationCard.src}
+                    downloadName={INVITATION.ordinationCard.downloadName}
+                    preload={true}
+                    sizes="(max-width: 768px) 92vw, 768px"
+                  />
+                </div>
+
                 {/* Dual Ordinands ("บวชนาคคู่") Cards */}
-                <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-2">
                   {INVITATION.ordinands.map((ordinand) => (
                     <article
                       key={ordinand.role}
@@ -237,7 +261,83 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Section 3: Traditional Apology & Blessing */}
+        {/* Section 3: Friends of Ordinands Shirt */}
+        <section
+          id="shirt"
+          className="scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16"
+        >
+          <div className="mx-auto max-w-4xl">
+            <div className="text-center">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6D7B9] bg-[#F7F1E5] px-3.5 py-1 text-xs font-semibold text-[#6B4C12]">
+                <Shirt className="h-3.5 w-3.5 text-[#9A3412]" aria-hidden="true" />
+                <span>{INVITATION.friendsShirt.badge}</span>
+              </span>
+              <h2 className="mt-3 font-serif text-2xl font-bold text-[#1F1A17] leading-relaxed sm:text-3xl">
+                {INVITATION.friendsShirt.title}
+              </h2>
+              <p className="mx-auto mt-2 max-w-xl text-base text-[#5C4F42] leading-relaxed">
+                {INVITATION.friendsShirt.subtitle}
+              </p>
+            </div>
+
+            <div className="ceremonial-frame mt-8 rounded-3xl p-5 sm:p-8">
+              <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+                <div className="lg:col-span-7">
+                  <ImageLightboxCard
+                    src={INVITATION.friendsShirt.src}
+                    width={INVITATION.friendsShirt.width}
+                    height={INVITATION.friendsShirt.height}
+                    alt={INVITATION.friendsShirt.alt}
+                    caption="แบบเสื้อสำหรับเพื่อนนาค (กดที่ภาพเพื่อขยายดูรายละเอียด)"
+                    sizes="(max-width: 1024px) 92vw, 520px"
+                  />
+                </div>
+
+                <div className="space-y-4 lg:col-span-5">
+                  <div className="rounded-2xl border border-[#C59638]/70 bg-[#F7F1E5] p-5">
+                    <div className="flex items-center gap-2 text-[#9A3412]">
+                      <Info className="h-5 w-5 shrink-0" aria-hidden="true" />
+                      <h3 className="font-serif text-lg font-bold leading-relaxed">
+                        แจ้งเพื่อน ๆ เรื่องเสื้อเพื่อนนาค
+                      </h3>
+                    </div>
+
+                    <ul className="mt-3 space-y-2.5 text-sm text-[#1F1A17] leading-relaxed sm:text-base">
+                      <li className="flex items-start gap-2">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A3412]" />
+                        <span>
+                          <strong className="font-semibold text-[#9A3412]">
+                            ไม่ได้แจกครบทุกคน
+                          </strong>{" "}
+                          — จัดทำสำหรับเพื่อนนาคในจำนวนจำกัดตามที่เตรียมไว้
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A3412]" />
+                        <span>
+                          <strong className="font-semibold text-[#9A3412]">
+                            ไม่ได้กำหนดขนาด (Size) เสื้อ
+                          </strong>{" "}
+                          — ไม่ได้เปิดเลือกไซซ์เฉพาะรายบุคคล
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="flex items-start gap-2.5 rounded-2xl border border-[#E6D7B9] bg-[#FDFBF7] p-4 text-sm text-[#5C4F42] leading-relaxed">
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#9A3412]"
+                      aria-hidden="true"
+                    />
+                    <span>{INVITATION.friendsShirt.notes[2]}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 4: Traditional Apology & Blessing */}
         <section
           id="blessing"
           className="scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16"
@@ -277,7 +377,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Section 4: Venue & Map */}
+        {/* Section 5: Venue & Map */}
         <section
           id="location"
           className="scroll-mt-24 px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16"
@@ -357,16 +457,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-4xl space-y-2">
           <LotusEmblem className="mx-auto h-10 w-12" />
           <p className="font-serif text-base font-semibold text-[#1F1A17]">
-            {INVITATION.headline}
+            {INVITATION.headline} (นาคไก่ • นาคมัด)
           </p>
           <p className="text-sm text-[#5C4F42]">
             {INVITATION.dateText} • {INVITATION.venue.fullAddress}
-          </p>
-          <p className="pt-2 text-xs text-[#6B4C12]">
-            ออกแบบธีมด้วย UI/UX Pro Max (uupm.cc) • พัฒนาด้วย Next.js พร้อมปรับแต่งข้อความและรายชื่อนาคได้ที่{" "}
-            <code className="rounded bg-white/80 px-1.5 py-0.5 font-mono text-[11px] text-[#9A3412]">
-              src/config/invitation.ts
-            </code>
           </p>
         </div>
       </footer>
