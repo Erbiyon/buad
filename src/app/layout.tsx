@@ -27,9 +27,11 @@ const charm = Charm({
 const pageTitle = `${INVITATION.headline} นาคไก่ - นาคมัด | 28 ธันวาคม 2569 ณ ${INVITATION.venue.name}`;
 const pageDescription = `${INVITATION.headline} กฤติน (ไก่) กัลปา และ มัฑณา (มัด) กัลปา ${INVITATION.dateText} ช่วงเช้า: ปลงผมนาค | ช่วงบ่าย: เดินทางสู่วัด ${INVITATION.venue.fullAddress}`;
 
-const baseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL
+  ? process.env.NEXT_PUBLIC_SITE_URL
+  : process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://buad-one.vercel.app";
 
 export const viewport: Viewport = {
   themeColor: "#9A3412",
@@ -39,6 +41,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
+  alternates: {
+    canonical: "/",
+  },
   title: pageTitle,
   description: pageDescription,
   keywords: [
@@ -58,13 +63,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: pageTitle,
     description: pageDescription,
+    url: "/",
+    siteName: "งานอุปสมบท นาคไก่ - นาคมัด (28 ธ.ค. 2569)",
     locale: "th_TH",
     type: "website",
     images: [
       {
-        url: INVITATION.ordinationCard.src,
-        width: INVITATION.ordinationCard.width,
-        height: INVITATION.ordinationCard.height,
+        url: "/images/og-cover.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
         alt: INVITATION.ordinationCard.alt,
       },
     ],
@@ -73,7 +81,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: pageTitle,
     description: pageDescription,
-    images: [INVITATION.ordinationCard.src],
+    images: ["/images/og-cover.jpg"],
   },
 };
 
