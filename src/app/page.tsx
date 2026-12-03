@@ -7,6 +7,7 @@ import {
   Info,
   Landmark,
   MapPin,
+  MessageCircle,
   Shirt,
   Sparkles,
   Sun,
@@ -238,7 +239,7 @@ export default function HomePage() {
                     </div>
 
                     <div className="mt-5 border-t border-[#E6D7B9]/80 pt-3 text-xs font-medium text-[#6B4C12]">
-                      วันจันทร์ที่ 28 ธันวาคม 2569 • {INVITATION.venue.name}
+                      วันจันทร์ที่ 28 ธันวาคม 2569 • {item.locationNote}
                     </div>
                   </article>
                 );
@@ -411,6 +412,18 @@ export default function HomePage() {
                         {INVITATION.venue.district}
                         <br />
                         {INVITATION.venue.province}
+                      </p>
+                    </div>
+
+                    <div className="rounded-xl border border-[#C59638]/80 bg-[#F7F1E5] p-4">
+                      <div className="flex items-center gap-2 text-[#9A3412]">
+                        <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <p className="text-sm font-semibold">
+                          {INVITATION.venue.houseLocationTitle}
+                        </p>
+                      </div>
+                      <p className="mt-1.5 text-sm text-[#1F1A17] leading-relaxed">
+                        {INVITATION.venue.houseLocationNote}
                       </p>
                     </div>
 

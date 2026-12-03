@@ -12,6 +12,7 @@ export interface ScheduleItem {
   title: string;
   timeHint: string;
   description: string;
+  locationNote: string;
 }
 
 export const INVITATION = {
@@ -74,7 +75,8 @@ export const INVITATION = {
       title: "ปลงผมนาค",
       timeHint: "พิธีภาคเช้า",
       description:
-        "ร่วมพิธีปลงผมนาค ขอขมาลาบวชผู้มีพระคุณ และถ่ายภาพที่ระลึกร่วมกับเพื่อน ๆ ก่อนเข้าสู่พิธีมงคล",
+        "ร่วมพิธีปลงผมนาค ขอขมาลาบวชผู้มีพระคุณ และถ่ายภาพที่ระลึกร่วมกับเพื่อน ๆ ณ บ้านนาค (สำหรับพิกัดบ้านนาค ให้ทักส่วนตัว)",
+      locationNote: "ณ บ้านนาค (ทักส่วนตัวเพื่อขอพิกัด)",
     },
     {
       id: "afternoon",
@@ -83,6 +85,7 @@ export const INVITATION = {
       timeHint: "พิธีภาคบ่าย",
       description:
         "เคลื่อนขบวนนาคคู่เดินทางสู่วัดศรีสมบูรณ์ ประกอบพิธีแห่นาครอบพระอุโบสถและบรรพชาอุปสมบท ณ พัทธสีมา",
+      locationNote: "ณ วัดศรีสมบูรณ์",
     },
   ] satisfies ScheduleItem[],
   venue: {
@@ -94,6 +97,9 @@ export const INVITATION = {
       "ณ วัดศรีสมบูรณ์ ตำบลสักงาม อำเภอคลองลาน จังหวัดกำแพงเพชร",
     compactAddress:
       "วัดศรีสมบูรณ์ ต.สักงาม อ.คลองลาน จ.กำแพงเพชร",
+    houseLocationTitle: "สำหรับการเดินทางมาที่บ้านนาค",
+    houseLocationNote:
+      "เพื่อน ๆ ที่ต้องการมาที่บ้านนาค (เช่น ร่วมงานช่วงเช้าปลงผมนาค) ให้ทักส่วนตัวเพื่อขอพิกัดบ้านนาคได้เลย",
     googleMapsQueryUrl:
       "https://www.google.com/maps/search/?api=1&query=%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%A1%E0%B8%9A%E0%B8%B9%E0%B8%A3%E0%B8%93%E0%B9%8C+%E0%B8%95%E0%B8%B3%E0%B8%9A%E0%B8%A5%E0%B8%AA%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%A1+%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B8%84%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%A5%E0%B8%B2%E0%B8%99+%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B3%E0%B9%81%E0%B8%9E%E0%B8%87%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3",
     googleMapsEmbedUrl:
