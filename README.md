@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# เว็บการ์ดเชิญร่วมงานอุปสมบท (บวชนาคคู่)
 
-## Getting Started
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FErbiyon%2Fbuad)
 
-First, run the development server:
+Landing Page หน้าเดียวสำหรับเชิญเพื่อน ๆ มาร่วมงานอุปสมบท (บวชนาคคู่) พัฒนาด้วย **Next.js (Stable)**, **React**, **Tailwind CSS** และออกแบบระบบสี ตัวอักษร และเลย์เอาต์ด้วย **UI/UX Pro Max (`https://uupm.cc/`)**
+
+## รายละเอียดงานมงคล
+
+- **ชื่องาน:** ขอเชิญเพื่อน ๆ ร่วมงานอุปสมบท (บวชนาคคู่)
+- **วันจัดงาน:** วันจันทร์ที่ 28 ธันวาคม 2569 (วันเดียว)
+- **กำหนดการพิธี (คร่าวๆ):**
+  - **ช่วงเช้า:** ปลงผมนาค
+  - **ช่วงบ่าย:** เดินทางสู่วัด
+- **สถานที่:** ณ วัดศรีสมบูรณ์ ตำบลสักงาม อำเภอคลองลาน จังหวัดกำแพงเพชร
+
+## เทคโนโลยีและเวอร์ชัน (Stable)
+
+- **Next.js:** `16.5.0` (App Router + TypeScript)
+- **React / React DOM:** `19.3.1`
+- **Tailwind CSS:** `4.3.3`
+- **Lucide Icons:** `lucide-react`
+- **Design System (`uupm.cc`):** `design-system/buad-dual-ordination/MASTER.md`
+
+## การปรับแต่งชื่อนาคและข้อความ
+
+สามารถแก้ไขรายชื่อนาคทั้งสองท่าน (`นาคเอก` / `นาคโท`), ชื่อเล่น, ข้อความคำขอขมา หรือเวลาเพิ่มเติมได้ในไฟล์เดียวที่:
+
+- `src/config/invitation.ts`
+
+## การรันบนเครื่อง
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+เปิดเบราว์เซอร์ไปที่ `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## การ Deploy บน Vercel ผ่าน GitHub
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. กดปุ่ม **Deploy with Vercel** ด้านบน หรือเข้า [Vercel Dashboard](https://vercel.com/new)
+2. เลือก Import Repository **`Erbiyon/buad`**
+3. Vercel จะตรวจจับ `Next.js` และอ่านค่าจาก `vercel.json` (Region `sin1` สิงคโปร์) ให้อัตโนมัติ
+4. กด **Deploy** และทุกครั้งที่ `git push` ขึ้น branch `main` ระบบจะอัปเดตหน้าเว็บให้อัตโนมัติ

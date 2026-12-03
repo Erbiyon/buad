@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #fdfbf7;
+  --bg-surface: #f7f1e5;
+  --bg-card: #ffffff;
+  --text-primary: #1f1a17;
+  --text-secondary: #5c4f42;
+  --accent-saffron: #9a3412;
+  --accent-saffron-hover: #7c2d12;
+  --accent-gold: #c59638;
+  --accent-gold-bright: #d4af37;
+  --accent-gold-text: #6b4c12;
+  --border-gold: #e6d7b9;
+  --color-ring: #9a3412;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--text-primary);
+  --color-surface: var(--bg-surface);
+  --color-card: var(--bg-card);
+  --color-muted: var(--text-secondary);
+  --color-saffron: var(--accent-saffron);
+  --color-saffron-hover: var(--accent-saffron-hover);
+  --color-gold: var(--accent-gold);
+  --color-gold-text: var(--accent-gold-text);
+  --color-gold-border: var(--border-gold);
+  --font-sans: var(--font-body), "Sarabun", sans-serif;
+  --font-serif: var(--font-heading), "Noto Serif Thai", serif;
+  --font-accent: var(--font-charm), "Charm", cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+    radial-gradient(circle at 12% 35%, rgba(154, 52, 18, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 88% 75%, rgba(197, 150, 56, 0.08) 0%, transparent 45%);
+  color: var(--text-primary);
+  font-family: var(--font-body), "Sarabun", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: clip;
+}
+
+/* Visible accessible keyboard focus ring */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Ceremonial heirloom frame with soft warm elevation */
+.ceremonial-frame {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 12px 36px -14px rgba(107, 76, 18, 0.16);
+}
+
+.ceremonial-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
