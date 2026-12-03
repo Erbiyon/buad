@@ -3,6 +3,7 @@ import {
   CheckCircle2,
   Clock,
   Compass,
+  ExternalLink,
   HeartHandshake,
   Info,
   Landmark,
@@ -67,6 +68,12 @@ export default function HomePage() {
               className="inline-flex min-h-[44px] cursor-pointer items-center rounded-lg px-3.5 text-sm font-medium text-[#5C4F42] transition-colors hover:bg-[#F7F1E5] hover:text-[#1F1A17]"
             >
               สถานที่จัดงาน
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex min-h-[44px] cursor-pointer items-center rounded-lg px-3.5 text-sm font-medium text-[#5C4F42] transition-colors hover:bg-[#F7F1E5] hover:text-[#1F1A17]"
+            >
+              ติดต่อ
             </a>
           </nav>
 
@@ -378,7 +385,7 @@ export default function HomePage() {
         {/* Section 5: Venue & Map */}
         <section
           id="location"
-          className="scroll-mt-24 px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16"
+          className="scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16"
         >
           <div className="mx-auto max-w-4xl">
             <div className="text-center">
@@ -425,6 +432,12 @@ export default function HomePage() {
                       <p className="mt-1.5 text-sm text-[#1F1A17] leading-relaxed">
                         {INVITATION.venue.houseLocationNote}
                       </p>
+                      <a
+                        href="#contact"
+                        className="mt-2 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#9A3412] underline underline-offset-4 hover:text-[#7C2D12]"
+                      >
+                        ไปที่ช่องทางการติดต่อ
+                      </a>
                     </div>
 
                     <div className="rounded-xl border border-[#E6D7B9] bg-[#FDFBF7] p-4 text-sm text-[#5C4F42] leading-relaxed">
@@ -457,6 +470,88 @@ export default function HomePage() {
                   />
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 6: Contact */}
+        <section
+          id="contact"
+          className="scroll-mt-24 px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16"
+        >
+          <div className="mx-auto max-w-4xl">
+            <div className="text-center">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6D7B9] bg-[#F7F1E5] px-3.5 py-1 text-xs font-semibold text-[#6B4C12]">
+                <MessageCircle className="h-3.5 w-3.5 text-[#9A3412]" aria-hidden="true" />
+                <span>{INVITATION.contacts.badge}</span>
+              </span>
+              <h2 className="mt-3 font-serif text-2xl font-bold text-[#1F1A17] leading-relaxed sm:text-3xl">
+                {INVITATION.contacts.title}
+              </h2>
+              <p className="mx-auto mt-2 max-w-xl text-base text-[#5C4F42] leading-relaxed">
+                {INVITATION.contacts.subtitle}
+              </p>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+              {/* Mud Contact Card */}
+              <article className="ceremonial-frame flex flex-col justify-between gap-5 rounded-2xl p-6 sm:p-7">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center rounded-full bg-[#9A3412]/10 px-3 py-1 text-xs font-semibold text-[#9A3412]">
+                      {INVITATION.contacts.mud.role}
+                    </span>
+                    <span className="text-xs font-medium text-[#6B4C12]">
+                      ผู้จัดทำเว็บ • ติดต่อหลัก
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-serif text-xl font-bold text-[#1F1A17] leading-relaxed">
+                    {INVITATION.contacts.mud.name}
+                  </h3>
+                  <p className="mt-2 text-sm text-[#5C4F42] leading-relaxed sm:text-base">
+                    {INVITATION.contacts.mud.description}
+                  </p>
+                </div>
+
+                <a
+                  href={INVITATION.contacts.mud.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#9A3412] px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#7C2D12] sm:text-base"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0"
+                  >
+                    <path d="M13.5 21v-7.5h2.5l.375-3H13.5V8.625c0-.868.241-1.46 1.486-1.46h1.588V4.482A21.3 21.3 0 0 0 14.26 4.36c-2.29 0-3.858 1.398-3.858 3.965V10.5H7.8v3h2.602V21h3.098Z" />
+                  </svg>
+                  <span>{INVITATION.contacts.mud.facebookLabel}</span>
+                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+              </article>
+
+              {/* Kai Note Card */}
+              <article className="ceremonial-frame flex flex-col justify-between gap-5 rounded-2xl p-6 sm:p-7">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center rounded-full bg-[#9A3412]/10 px-3 py-1 text-xs font-semibold text-[#9A3412]">
+                      {INVITATION.contacts.kai.role}
+                    </span>
+                    <span className="text-xs font-medium text-[#6B4C12]">
+                      หมายเหตุช่องทางติดต่อ
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-serif text-xl font-bold text-[#1F1A17] leading-relaxed">
+                    {INVITATION.contacts.kai.name}
+                  </h3>
+                </div>
+
+                <div className="rounded-xl border border-[#E6D7B9] bg-[#F7F1E5] p-4 text-sm text-[#5C4F42] leading-relaxed sm:text-base">
+                  {INVITATION.contacts.kai.note}
+                </div>
+              </article>
             </div>
           </div>
         </section>
